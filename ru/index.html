@@ -71,7 +71,9 @@ p{margin:0}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand{position:relative;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.ntel{display:none}
 .logo i{width:40px;height:40px;border-radius:11px;background:var(--y);display:grid;place-items:center}
 .logo i svg{width:28px;height:28px}
 .logo b{font:800 17px/1 Archivo,sans-serif;font-stretch:115%;display:block}
@@ -219,12 +221,14 @@ footer a{color:var(--ink)}
 .bar{display:none}
 @media(max-width:980px){.links{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.how .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{row-gap:0}.htxt{display:contents}.rating{justify-self:start}.shots{order:2}.hero .ctas{order:3;margin-top:20px}.facts{order:4;margin-top:18px;padding-top:0;border-top:0}.final .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,42vw,240px)}.gal img:nth-child(n){grid-column:span 1;grid-row:span 1}.gal img:nth-child(1){grid-column:span 2;grid-row:span 2}.gal img:nth-child(6){grid-column:span 2}.gal img:nth-child(7){display:none}}
-@media(max-width:600px){nav .btn{display:none}.hero .ctas{display:none}.facts{margin-top:16px}.logo small{display:none}.hero .lead{font-size:17px;margin-bottom:24px}.shots{margin-bottom:12px}.cine{border-radius:22px}.cap{left:18px;right:18px;bottom:80px}.cnav{left:18px;right:auto;bottom:18px}.thumbs{gap:6px}.thumbs button{border-radius:10px}.ctas .btn{flex:1 1 100%}.facts{gap:8px 20px}.card{aspect-ratio:4/5}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.card div{padding:44px 14px 14px}.card h3{font-size:16px}.card p{display:none}
+@media(max-width:600px){nav .btn{display:none}nav .wrap{gap:12px}.logo{align-items:flex-start}.logo i{width:44px;height:44px;border-radius:12px}.logo i svg{width:30px;height:30px}.logo b{font-size:16px;margin-top:3px}.ntel{display:flex;align-items:center;gap:7px;position:absolute;left:54px;bottom:-6px;padding:6px 6px 6px 0;font:700 15.5px/1 Inter,sans-serif;letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}.ntel i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33;animation:live 2s ease-in-out infinite}.hero .ctas{display:none}.facts{margin-top:16px}.logo small{display:none}.hero .lead{font-size:17px;margin-bottom:24px}.shots{margin-bottom:12px}.cine{border-radius:22px}.cap{left:18px;right:18px;bottom:80px}.cnav{left:18px;right:auto;bottom:18px}.thumbs{gap:6px}.thumbs button{border-radius:10px}.ctas .btn{flex:1 1 100%}.facts{gap:8px 20px}.card{aspect-ratio:4/5}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.card div{padding:44px 14px 14px}.card h3{font-size:16px}.card p{display:none}
 .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .bar .btn{min-height:50px;padding:0 6px;font-size:14.5px;gap:6px}
 .bar .btn svg{width:18px;height:18px}
 body{padding-bottom:76px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.btn,.cine .sl,.cine .sl img,.cap b,.cap span{transition:none}.cine .sl img{transform:none}}
+@media(max-width:360px){.logo i{width:40px;height:40px}.logo i svg{width:28px;height:28px}.logo b{font-size:14px;white-space:nowrap}.ntel{left:50px;font-size:14.5px}.lang a{min-width:34px;padding:9px 6px}}
+@keyframes live{50%{box-shadow:0 0 0 6px #22c55e00}}
+@media(prefers-reduced-motion:reduce){.ntel i{animation:none}html{scroll-behavior:auto}.card img,.btn,.cine .sl,.cine .sl img,.cap b,.cap span{transition:none}.cine .sl img{transform:none}}
 </style>
 </head>
 <body>
@@ -232,10 +236,13 @@ body{padding-bottom:76px}}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">
-      <i><svg viewBox="0 0 64 64" fill="#121316" aria-hidden="true"><path fill-rule="evenodd" d="M10 20h10a4 4 0 0 1 4 4v14H6V24a4 4 0 0 1 4-4zm0 4.5v7h10v-7z"/><rect x="6" y="38" width="42" height="7" rx="3.5"/><path d="M27 27.5L57 43" stroke="#121316" stroke-width="7" stroke-linecap="round"/><circle cx="15" cy="49" r="6"/><circle cx="38" cy="49" r="6"/></svg></i>
-      <span><b>Evacuator 24/7</b><small>Кишинёв и вся Молдова</small></span>
-    </a>
+    <div class="brand">
+      <a class="logo" href="#top">
+        <i><svg viewBox="0 0 64 64" fill="#121316" aria-hidden="true"><path fill-rule="evenodd" d="M10 20h10a4 4 0 0 1 4 4v14H6V24a4 4 0 0 1 4-4zm0 4.5v7h10v-7z"/><rect x="6" y="38" width="42" height="7" rx="3.5"/><path d="M27 27.5L57 43" stroke="#121316" stroke-width="7" stroke-linecap="round"/><circle cx="15" cy="49" r="6"/><circle cx="38" cy="49" r="6"/></svg></i>
+        <span><b>Evacuator 24/7</b><small>Кишинёв и вся Молдова</small></span>
+      </a>
+      <a class="ntel" href="tel:+37369825958" aria-label="Позвонить +373 69 825 958"><i aria-hidden="true"></i>069 825 958</a>
+    </div>
     <div class="links">
       <a href="#servicii">Что возим</a>
       <a href="#cum">Как работаем</a>
