@@ -1,0 +1,23 @@
+# Redirectari pentru evacuator-mihai.md (AlexHost, Apache in spatele nginx)
+# Adresa unica: https://evacuator-mihai.md/ (fara www)
+
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Lasa neatinse verificarile pentru certificatul SSL (AutoSSL / Let's Encrypt)
+RewriteRule ^\.well-known/ - [L]
+
+# www.evacuator-mihai.md -> https://evacuator-mihai.md (o singura redirectare)
+RewriteCond %{HTTP_HOST} ^www\.evacuator-mihai\.md$ [NC]
+RewriteRule ^ https://evacuator-mihai.md%{REQUEST_URI} [R=301,L]
+
+# http -> https
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://evacuator-mihai.md%{REQUEST_URI} [R=301,L]
+
+# /index.html si /ru/index.html -> / si /ru/
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://evacuator-mihai.md/%1 [R=301,L]
